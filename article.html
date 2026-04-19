@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Articles — Wafa Abbas | Finance, Tax & Accounting</title>
+  <meta name="description" content="In-depth articles on taxation, finance, and accounting by Wafa A. F. Abbas."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="/assets/css/base.css"/>
+  <link rel="stylesheet" href="/assets/css/components.css"/>
+</head>
+<body>
+
+<!-- ── Navbar ── -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/index.html" class="nav-logo">wafa<span>.</span>abbas</a>
+      <ul class="nav-links">
+        <li><a href="/article.html" class="active">Articles</a></li>
+        <li><a href="/opinion.html">Opinion</a></li>
+        <li><a href="/news.html">News</a></li>
+        <li><a href="/about.html">About</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        <div class="lang-toggle">
+          <button class="lang-btn active" data-l="en">EN</button>
+          <button class="lang-btn" data-l="id">ID</button>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<nav class="mobile-nav" id="mobileNav">
+  <a href="/article.html" onclick="closeMobile()">Articles</a>
+  <a href="/opinion.html" onclick="closeMobile()">Opinion</a>
+  <a href="/news.html"    onclick="closeMobile()">News</a>
+  <a href="/about.html"   onclick="closeMobile()">About</a>
+</nav>
+
+<!-- ── Page Hero ── -->
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <span class="section-label">Written Work</span>
+    <h1 class="section-title">Latest <span>Articles</span></h1>
+    <p class="section-sub">
+      In-depth analysis and practical guides on Indonesian taxation, finance, and accounting.
+    </p>
+
+    <!-- Filter Tabs -->
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="filter-tab news-tab active" data-filter="all">All</button>
+      <button class="filter-tab news-tab" data-filter="Taxation">Taxation</button>
+      <button class="filter-tab news-tab" data-filter="Finance">Finance</button>
+      <button class="filter-tab news-tab" data-filter="Accounting">Accounting</button>
+      <button class="filter-tab news-tab" data-filter="Strategy">Strategy</button>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── Content Grid ── -->
+<section class="section">
+  <div class="container">
+    <div class="content-grid" id="article-grid"></div>
+    <div id="pagination"></div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-name">wafa<span>.</span>abbas</div>
+      <div class="footer-copy">© 2025 Wafa Abdullah Faqih Abbas. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="mailto:alfaqihabbas@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+        <a href="https://linkedin.com/in/wafaabbs/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CDN deps -->
+<script src="https://cdn.jsdelivr.net/npm/marked@9/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+<script src="/assets/js/cms.js"></script>
+<script src="/assets/js/theme.js"></script>
+<script>
+  CMS.initFilters('articles', 'article-grid');
+  CMS.renderList({ collection: 'articles', gridId: 'article-grid', perPage: 9 });
+
+  /* Filter-tab style reuse from base (news-tab class already styled in components.css) */
+  document.querySelectorAll('.filter-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
